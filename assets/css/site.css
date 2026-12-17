@@ -16,3 +16,180 @@
 /* Supplied PharmaHex brand artwork */
 .brand-logo{display:block;width:39px;height:39px;flex:0 0 39px;object-fit:contain;border-radius:11px}
 .brand-logo-small{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+
+
+/* --- PharmaHex motion system: subtle, fast, and accessible --- */
+:root {
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+  --motion-fast: 180ms;
+  --motion-medium: 360ms;
+}
+
+html { scroll-behavior: smooth; }
+body { animation: page-arrive 520ms var(--motion-ease) both; }
+@keyframes page-arrive {
+  from { opacity: .86; }
+  to { opacity: 1; }
+}
+
+.site-header {
+  transition: box-shadow var(--motion-medium) var(--motion-ease),
+              background-color var(--motion-medium) var(--motion-ease);
+}
+.site-header.is-scrolled {
+  box-shadow: 0 10px 32px rgba(7,27,39,.075);
+  background: rgba(247,250,249,.96);
+}
+.brand-logo { transition: transform var(--motion-medium) var(--motion-ease); }
+.brand:hover .brand-logo { transform: rotate(-6deg) scale(1.06); }
+
+.main-nav>a:not(.nav-cta) {
+  position: relative;
+  transition: color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+.main-nav>a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal-2);
+  transition: right var(--motion-medium) var(--motion-ease);
+}
+.main-nav>a:not(.nav-cta):hover::after,
+.main-nav>a[aria-current="page"]::after { right: 0; }
+.nav-cta, .button, .text-link, .footer-col a, .footer-callout a {
+  transition: color var(--motion-fast) ease,
+              background-color var(--motion-fast) ease,
+              border-color var(--motion-fast) ease,
+              box-shadow var(--motion-medium) var(--motion-ease),
+              transform var(--motion-medium) var(--motion-ease);
+}
+.button:hover, .nav-cta:hover { transform: translateY(-3px); }
+.button:active, .nav-cta:active { transform: translateY(-1px) scale(.985); }
+.button:focus-visible, a:focus-visible, button:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(14,155,137,.35);
+  outline-offset: 3px;
+}
+
+.hero-copy > * {
+  animation: hero-copy-in 680ms var(--motion-ease) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: 70ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 130ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 190ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 250ms; }
+.hero-visual {
+  animation: hero-visual-in 850ms var(--motion-ease) 120ms both;
+}
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-visual-in {
+  from { opacity: 0; transform: translateY(22px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dashboard-window {
+  transition: transform 600ms var(--motion-ease), box-shadow 600ms var(--motion-ease);
+}
+.hero-visual:hover .dashboard-window {
+  transform: rotate(-.7deg) translateY(-5px);
+  box-shadow: 0 38px 95px rgba(7,27,39,.2);
+}
+.float-card {
+  transition: transform 420ms var(--motion-ease), box-shadow 420ms var(--motion-ease);
+}
+.float-card:hover { box-shadow: 0 18px 42px rgba(7,27,39,.17); }
+.problem-card, .price-card, .extra-grid article, .feature-mini-grid > div,
+.detail-visual, .contact-form, .contact-info-card {
+  transition: transform 360ms var(--motion-ease),
+              box-shadow 360ms var(--motion-ease),
+              border-color 260ms ease;
+}
+.problem-card:hover, .price-card:hover, .extra-grid article:hover,
+.feature-mini-grid > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px rgba(7,27,39,.085);
+  border-color: #c8e7dd;
+}
+.price-card.featured-price:hover { transform: translateY(-7px); }
+.detail-visual:hover { box-shadow: 0 27px 65px rgba(7,27,39,.11); }
+.feature-mini-grid > div > span, .step-icon, .card-icon,
+.alert-icon, .supplier-mark {
+  transition: transform 320ms var(--motion-ease), background-color 240ms ease;
+}
+.problem-card:hover .card-icon,
+.workflow-step:hover .step-icon,
+.feature-mini-grid > div:hover > span { transform: translateY(-3px) rotate(-4deg); }
+
+.stock-row { transition: background-color 240ms ease, padding 240ms var(--motion-ease); }
+.stock-row:hover { background: rgba(255,255,255,.035); padding-inline: 8px; }
+.purchase-line, .mock-product, .attention-item {
+  transition: transform 260ms var(--motion-ease), border-color 240ms ease;
+}
+.mock-product:hover, .attention-item:hover { transform: translateX(3px); border-color: #cbe8df; }
+
+.workflow-step { transition: transform 360ms var(--motion-ease); }
+.workflow-step:hover { transform: translateY(-4px); }
+.faq-list details { transition: background-color 240ms ease; }
+.faq-list details[open] { background: rgba(234,248,243,.55); }
+.faq-list summary { transition: color 180ms ease; }
+.faq-list summary:hover { color: var(--teal); }
+.faq-list details p { animation: answer-in 260ms var(--motion-ease) both; }
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.form-row input, .form-row select, .form-row textarea {
+  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+.form-row input:hover, .form-row select:hover, .form-row textarea:hover {
+  border-color: #b9d8ce;
+}
+.legal-toc a { transition: color 180ms ease, transform 180ms ease; }
+.legal-toc a:hover { transform: translateX(3px); }
+
+/* Scroll reveals are activated by JS after the page is ready. */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms var(--motion-ease), transform 650ms var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.motion-reveal.reveal-from-left { transform: translateX(-22px); }
+.motion-reveal.reveal-from-left.is-visible { transform: translateX(0); }
+.motion-reveal.reveal-from-right { transform: translateX(22px); }
+.motion-reveal.reveal-from-right.is-visible { transform: translateX(0); }
+
+@media (hover: none) {
+  .hero-visual:hover .dashboard-window { transform: rotate(-2deg); }
+  .problem-card:hover, .price-card:hover, .extra-grid article:hover,
+  .feature-mini-grid > div:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .hero-copy > *, .hero-visual { animation: none !important; }
+  .motion-reveal, .motion-reveal.is-visible,
+  .motion-reveal.reveal-from-left, .motion-reveal.reveal-from-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
