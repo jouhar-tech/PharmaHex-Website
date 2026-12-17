@@ -31,5 +31,8 @@ Subscriptions are per shop/branch. Plan selection routes to Contact/WhatsApp for
 ## Legal pages
 Terms & Conditions and Privacy Policy are product-specific working drafts, not final legal advice. Before publishing, confirm the service operator's legal name, address, contact information, exact data flows/providers, data retention, refund/cancellation rules, tax treatment and statutory disclosures with qualified counsel.
 
+## Brand assets
+- `assets/images/pharmahex-logo.webp` contains the supplied transparent PharmaHex logo, used in navigation, footer, billing previews, and page icons.
+
 ## Design
 Responsive layout using deep navy, teal, mint and white. All dashboard and bill visuals are illustrative CSS mockups, not live application data.
