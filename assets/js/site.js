@@ -35,3 +35,67 @@ if(form){
     document.getElementById("form-feedback").textContent="Your WhatsApp message is ready. Send it in WhatsApp to contact the team.";
   });
 }
+
+
+// Subtle scroll reveals and header feedback.
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const headerBar = document.querySelector(".site-header");
+  const updateHeader = () => {
+    if (headerBar) headerBar.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  if (reduceMotion) return;
+
+  const revealTargets = [
+    ".page-hero > *",
+    ".section-heading",
+    ".problem-card",
+    ".split-feature > div",
+    ".workflow-step",
+    ".feature-detail .detail-copy",
+    ".feature-detail .detail-visual",
+    ".feature-mini-grid > div",
+    ".price-card",
+    ".faq-aside",
+    ".faq-group",
+    ".contact-info-card",
+    ".contact-mini",
+    ".contact-form",
+    ".legal-toc",
+    ".legal-notice",
+    ".legal-content > h2",
+    ".legal-content > p",
+    ".legal-content > ul"
+  ].join(",");
+
+  const targets = document.querySelectorAll(revealTargets);
+  if (!targets.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  targets.forEach((el, index) => {
+    el.classList.add("motion-reveal");
+    const siblingIndex = Array.prototype.indexOf.call(el.parentElement.children, el);
+    el.style.setProperty("--reveal-delay", Math.min(siblingIndex * 55, 220) + "ms");
+    if (el.matches(".feature-detail .detail-copy, .faq-aside, .legal-toc"))
+      el.classList.add("reveal-from-left");
+    if (el.matches(".feature-detail .detail-visual, .contact-form"))
+      el.classList.add("reveal-from-right");
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+
+  targets.forEach(el => observer.observe(el));
+})();
